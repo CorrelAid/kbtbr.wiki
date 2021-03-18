@@ -37,7 +37,7 @@ addr_y_after_modify <- lobstr::obj_addr(y)
 addr_y_after_modify
 ```
 
-    ## [1] "0x7feb1f1d5f08"
+    ## [1] "0x7f8c9d022008"
 
 ``` r
 addr_y == addr_y_after_modify # FALSE 
@@ -138,7 +138,7 @@ list](https://www.dummies.com/programming/r/how-to-create-a-list-in-r/).
 We can access the methods and fields using the `self$`.
 
 ``` r
-ClientGenerator <- R6::R6Class(
+Client <- R6::R6Class(
   classname = "KoboClient",
   public = list(
     user_first_name = "Correl",
@@ -161,7 +161,7 @@ If we look at the Client object, it is a special “object generator”
 object that apparently can create `KoboClient` objects: 👀
 
 ``` r
-ClientGenerator
+Client
 ```
 
     ## <KoboClient> object generator
@@ -180,7 +180,7 @@ We can now use the `new()` method of this object to make new
 **instances** of our class:
 
 ``` r
-o1 <- ClientGenerator$new()
+o1 <- Client$new()
 o1$greet("Hi")
 ```
 
@@ -191,7 +191,7 @@ o1$greet("Hi")
 We can define a custom `$print()` method for our class:
 
 ``` r
-ClientGenerator <- R6::R6Class(
+Client <- R6::R6Class(
   classname = "KoboClient",
   public = list(
     user_first_name = "Correl",
@@ -208,7 +208,7 @@ ClientGenerator <- R6::R6Class(
     }
   )
 )
-o <- ClientGenerator$new()
+o <- Client$new()
 ```
 
 with `$initialize()`, we can override the behavior of `$new()` so that
@@ -216,8 +216,8 @@ users can also pass arguments when creating an instance:
 
 ``` r
 # this errors with the old class
-# o <- ClientGenerator$new(user_first_name = "Correliiiii")
-ClientGenerator <- R6::R6Class(
+# o <- Client$new(first_name = "Correliiiii")
+Client <- R6::R6Class(
   classname = "KoboClient",
   public = list(
     user_first_name = NA,
@@ -239,7 +239,7 @@ ClientGenerator <- R6::R6Class(
     }
   )
 )
-o <- ClientGenerator$new(first_name = "Correliiiii")
+o <- Client$new(first_name = "Correliiiii")
 o$greet("Hello")
 ```
 
@@ -258,7 +258,7 @@ return the object itself invisibly. This allows for **method chaining**
 (very similar to the pipe!):
 
 ``` r
-o <- ClientGenerator$new()
+o <- Client$new()
 o$greet("Hello")$greet("Hi")$greet("Hey")$greeting_count
 ```
 
@@ -282,3 +282,187 @@ o$
     ## [1] "Hey again Correl Aid"
 
     ## [1] 6
+
+## Using `set` to add methods after creation
+
+> This is useful when exploring interactively, or when you have a class
+> with many functions that you’d like to break up into pieces. Add new
+> elements to an existing class with $set(), supplying the visibility
+> (more on in Section 14.3), the name, and the component.
+
+–&gt; this could be relevant for our package because we could then
+define functions outside of the class, making (probably) for better
+readable code
+
+``` r
+Client$set("public", "kobo_api_version", 2)
+# of course we could also add new methods 
+my_fun <- function(x) {
+  print("just a silly function")
+  invisible(self)
+}
+Client$set("public", "my_function", my_fun) # we should probably keep the names consistent but we don't have to :shrug: 
+
+# we have  to create a new object if we want to have those new methods / fields
+# because we only added the new field to the Generator, not the old objects
+o_new <- Client$new()
+o_new$kobo_api_version
+```
+
+    ## [1] 2
+
+``` r
+o_new$my_function()
+```
+
+    ## [1] "just a silly function"
+
+## Inheritance
+
+We can **inherit** behaviour from other classes by setting the `inherit`
+argument to the class object of the class we want to inherit from:
+
+``` r
+ClientOldAPI <- R6::R6Class("ClientV1", inherit = Client,
+                            public = list(
+                              kobo_api_version = 1, # we can override things 
+                              something_specific = "bla bla", # or add new fields or functions
+                              function_needed_for_v1 = function() {
+                                print("this is needed for the old version of the API")
+                                invisible(self)
+                              },
+                              greet = function(greeting = "HI") {
+                                print("Hello from version 1.")
+                                super$greet(greeting)
+                              }  
+                            ))
+
+x <- ClientOldAPI$new(first_name = "Frie")
+x$greet() # the functions inherited still work as previously
+```
+
+    ## [1] "Hello from version 1."
+    ## [1] "HI Frie Aid"
+
+``` r
+x$kobo_api_version
+```
+
+    ## [1] 1
+
+``` r
+x$function_needed_for_v1()
+```
+
+    ## [1] "this is needed for the old version of the API"
+
+even if we have *overridden* a method from the parent class (like here
+with `greet`), we can still use `super$` to use the parent class
+implementation.
+
+# Controlling access: private and active fields
+
+## Private fields and methods
+
+> With R6 you can define private fields and methods, elements that can
+> only be accessed from within the class, not from the outside
+
+We have to use `private$` instead of `self$` to refer to the fields /
+methods.
+
+``` r
+Client <- R6::R6Class(
+  classname = "KoboClient",
+  private = list(
+    user_first_name = NA
+  ),
+  public = list(
+    user_last_name = "Aid",
+    greeting_count = 0,
+    initialize = function(first_name = "Correl") { # we can set a default argument
+      # we can also have validity checks here
+      private$user_first_name <- first_name 
+    },
+    greet = function(greeting = "Hi") { 
+      print(paste(greeting, private$user_first_name, self$user_last_name))
+      self$greeting_count <- self$greeting_count + 1
+      invisible(self)
+    }
+  )
+)
+
+o <- Client$new()
+o$user_first_name # accessing a private field yields NULL (makes sense: it doesn't exist in the public list)
+```
+
+    ## NULL
+
+``` r
+o$greet("Hallo") # public methods can still use the field
+```
+
+    ## [1] "Hallo Correl Aid"
+
+## Active fields
+
+> Active fields allow you to define components that look like fields
+> from the outside, but are defined with functions, like methods.
+
+-   implemented using [active
+    bindings](https://adv-r.hadley.nz/environments.html#advanced-bindings)
+-   are implemented with a function that takes an argument `value`
+
+> Active fields are particularly useful in conjunction with private
+> fields, because they make it possible to implement components that
+> look like fields from the outside but provide additional checks.
+
+we can also use them to make **read-only** private fields:
+
+``` r
+Person <- R6::R6Class(
+  "Person",
+  public = list(name = NA,
+                initialize = function(name, age, kg) {
+                  self$name <- name
+                  private$.age <- age
+                  private$.weight <- kg
+                }),
+  private = list(.age = NA, # use the dots to distinguish from active binding
+                 .weight = NA),
+  active = list(
+    age = function(value) {
+      if (!missing(value)) {
+        stop("You can't set age")
+      } else {
+        return(private$.age)
+      }
+    }
+  )
+)
+
+p <- Person$new("Bob", 42, 80)
+p$name # public
+```
+
+    ## [1] "Bob"
+
+``` r
+p$weight # NULL, not accessible because private
+```
+
+    ## NULL
+
+``` r
+p$age # accesses .age through the active field
+```
+
+    ## [1] 42
+
+``` r
+# p$age <- 22 # fails because read-only
+```
+
+we can also use active fields when we want to restrict the user’s
+capability when setting a public field: we make the field private and
+instead provide the user with an active binding where we can have checks
+for the user input. (see the chapter for an example)
