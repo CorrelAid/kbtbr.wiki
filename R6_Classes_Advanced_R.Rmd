@@ -6,14 +6,22 @@ output: github_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
+This is a **walkthrough** (without exercises) of [Advanced R - Chapter 14](https://adv-r.hadley.nz/r6.html) by Hadley Wickham about R6 Classes. 
+If not otherwise specified, quotes are from this chapter. 
 
-based on [Advanced R - Chapter 14](https://adv-r.hadley.nz/r6.html). If not otherwise specified, all quotes are from this chapter. 
+
+<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons Licence" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a>
+
+Adapting the share-alike license of Advanced R, this walkthrough is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
+
+The code is available under the [MIT license](https://opensource.org/licenses/MIT)
+
+# Copy-on-modify vs. modify-in-place
 
 ```{r}
 library(R6)
 ```
 
-# Copy-on-modify vs. modify-in-place
 
 > R6 objects have reference semantics which means that they are modified in-place, not copied-on-modify. 
 
