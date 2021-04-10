@@ -17,6 +17,7 @@
   - Furthermore, it might be related to other issues (e.g. _blocking_ other issues, or _being blocked_ by another issue)
 * **Epics** are basically a group of issues that belong to the same greater project goal. In our context, this might be the implementation of data retrieval endpoints, that is, a goal that is to complex for being completed in a single iteration etc. They help to understand how issues are related.
 * **Sprint/Milestone** in SCRUM, a sprint is a fixed time interval (e.g. 2 weeks). During a sprint, everyone works on a previously defined set of issues that can be completed durint that interval. A sprint is furthermore associated with a set of _events_, see below. We could use a _weak sprint-like_ definition to protion work packages between regular (e.g. weekly, bi-weekly) meetings.
+* **Releases** We could use releases to group Epics and Issues together that we want to have finished until a specified date. As we do not have explicit external stakeholders, this is less of an issue. However, it could help to structure work and monitor progress.
 
 
 ## Events
