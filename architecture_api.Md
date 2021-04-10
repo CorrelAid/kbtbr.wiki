@@ -3,16 +3,20 @@
 
 ## Overview
 
-Recall the default structure of the Kobo docker composition:
+Recall the default system design of the Kobotoolbox
+(as per standard docker composition):
 
 
 ![](https://github.com/kobotoolbox/kobo-docker/raw/master/doc/container-diagram.svg)
 
+(Image taken from https://github.com/kobotoolbox/kobo-docker)
+
+***
 
 At the moment, we focus on two system components
 
 - **KoboCAT**: A Django application that serves as an implementation
-  of the OpenRosa API, a communication standard for blank forms,
+  of the [OpenRosa API](https://docs.getodk.org/openrosa/), a communication standard for blank forms,
   and completed form instances (submissions).
   It contains lot of legacy code, and the development team thinks about
   how to proceed with this component on the long rund.
