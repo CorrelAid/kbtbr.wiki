@@ -5,7 +5,7 @@ to be useful in the context of writing API clients in R the way we did.
 
 > The list is created dynamically and has no claim to completeness
 > (and consequently the failure to mention sources is in no way due to bad will).
-> Additions are most welcome :smile:
+> Additions are most welcome :pray: 🙂 
 
 Useful for general introduction and concepts are:
 
