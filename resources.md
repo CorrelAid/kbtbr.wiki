@@ -1,6 +1,6 @@
 
 
-This wiki page provides a collection of links to ressources considered
+This wiki page provides a collection of links to resources considered
 to be useful in the context of writing API clients in R the way we did.
 
 > The list is created dynamically and has no claim to completeness
