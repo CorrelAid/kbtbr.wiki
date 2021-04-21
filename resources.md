@@ -22,14 +22,10 @@ Useful for general introduction and concepts are:
 
 - [XLSForm](https://xlsform.org/en/): "a standard to help simplify the authoring
   of forms in Excel."
-## CI/CD & GitHub Actions
-
-- [GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker](https://www.youtube.com/watch?v=R8_veQiYBjI) by Nana Janashia
 
 ## CI/CD & GitHub Actions
 
 - [GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker](https://www.youtube.com/watch?v=R8_veQiYBjI) by Nana Janashia
-
 
 
 ## Git
