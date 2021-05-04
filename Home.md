@@ -1,1 +1,1 @@
-Welcome to the kbtbr wiki!
+Welcome to the wiki of the `kbtbr` project!
