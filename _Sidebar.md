@@ -1,15 +1,15 @@
 **Project Workflow**
 
-* [R Package Dev Workflow](R%20Package%20Development%20Workflow.md)
-* [Scrum light](workflow_definition.Md)
+* [R Package Dev Workflow](https://github.com/CorrelAid/kbtbr/wiki/KOBO-Architecture-&-APIs)
+* [Scrum light](https://github.com/CorrelAid/kbtbr/wiki/workflow_definition)
 
 
 **Kobo API**
 
-* [Architecture Overview](KOBO-Architecture-&-APIs.md)
+* [Architecture Overview](https://github.com/CorrelAid/kbtbr/KOBO-Architecture-&-APIs)
 
 **Learning**
 
-* [Resources](resources.md)
-* [R6 Classes (Adv R)](R6_Classes_Advanced_R.md)
+* [Resources](https://github.com/CorrelAid/kbtbr/resources)
+* [R6 Classes (Adv R)](https://github.com/CorrelAid/kbtbr/R6_Classes_Advanced_R)
 
