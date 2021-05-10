@@ -1,6 +1,6 @@
 **Project Workflow**
 
-* [R Package Dev Workflow](https://github.com/CorrelAid/kbtbr/wiki/KOBO-Architecture-&-APIs)
+* [R Package Dev Workflow](https://github.com/CorrelAid/kbtbr/wiki/R-Package-Development-Workflow)
 * [Scrum light](https://github.com/CorrelAid/kbtbr/wiki/workflow_definition)
 
 
