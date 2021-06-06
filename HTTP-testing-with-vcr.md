@@ -8,10 +8,10 @@ Our package, `kbtbr` is an API wrapper. This means that its main functionality i
 
 However, we should also put those 'informal' tests into formal tests (on why we test in general, read [here](https://r-pkgs.org/tests.html)). For 'normal' functions, we can write simple unit tests using just the `testthat` package. We could do the same for our API calling functions but this poses some problems: 
 
-a) our tests are dependent on an internet connection _and_ the server being alive 
-b) we need to keep the _test environment_ stable, i.e. we can never delete our test surveys/assets, let alone the whole `api_user` account.
-c) it is hard to trigger certain things for testing, e.g. an internal server error.
-d) tests rely on authentication credentials being present in the developer environment -> new contributors can't run the tests
+1. our tests are dependent on an internet connection _and_ the server being alive 
+2. we need to keep the _test environment_ stable, i.e. we can never delete our test surveys/assets, let alone the whole `api_user` account.
+3. it is hard to trigger certain things for testing, e.g. an internal server error.
+4. tests rely on authentication credentials being present in the developer environment -> new contributors can't run the tests
 
 You can read more about those challenges [here](https://books.ropensci.org/http-testing/pkgs-testing-chapter.html)
 
@@ -21,8 +21,8 @@ Especially the first two points are an important reason to consider an HTTP test
 The [`vcr` package](https://github.com/ropensci/vcr) is one of the solutions presented in the HTTR testing with R book. It is based on a Ruby gem (Ruby is a programming language) of the same name - which makes googling sometimes challenging.
 
 `vcr` helps us with the challenges above in that it allows us to:
-- bring the _test environment_ local by recording the responses that we get from the server in `yml` files. This way we don't have to make 'real' requests when we test, we just use the local files. We can find the `yml` files in the `tests/fixtures/` folder. This addresses challenges a and b. 
-- we can manually edit those files to _mock_ / fake situations which are time-consuming to manually construct on the user interface. (c))
+- bring the _test environment_ local by recording the responses that we get from the server in `yml` files. This way we don't have to make 'real' requests when we test, we just use the local files. We can find the `yml` files in the `tests/fixtures/` folder. This addresses challenges 1, 2 and 4 (if we edit out the credentials, which vcr does for us:)). 
+- we can manually edit those files to _mock_ / fake situations which are time-consuming to manually construct on the user interface. (3)
 
 
 ## When should we use vcr?
