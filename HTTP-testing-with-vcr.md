@@ -1,4 +1,3 @@
-# HTTP testing with R 
 # Resources
 Not many resources exist for this topic. Most important is the excellent [HTTP testing in R book](https://books.ropensci.org/http-testing/index.html) by rOpenSci. I recommend the Introduction ([here](https://books.ropensci.org/http-testing/http-in-r-101.html), [here](https://books.ropensci.org/http-testing/graceful.html), and [here](https://books.ropensci.org/http-testing/pkgs-testing-chapter.html)) for some background and the [Whole Game vcr](https://books.ropensci.org/http-testing/vcr.html). To understand more about vcr specifically, the later chapters are good.
 
