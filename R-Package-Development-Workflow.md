@@ -23,8 +23,14 @@ or **CTRL+SHIFT+L (Win+Linux) or CMD+SHIFT+L** (Mac)
 
 Repeat 1-6
 
+7. Check your style and update your code accordingly 
+```r
+styler::style_pkg(style = styler::tidyverse_style, indent_by = 4) 
+```
+
+
 ## every once in a while / before committing
-7. **check the package**: this will not only run unit tests but will also check other aspects of the package, like whether documentation is complete, the DESCRIPTION file is ok, ...
+8. **check the package**: this will not only run unit tests but will also check other aspects of the package, like whether documentation is complete, the DESCRIPTION file is ok, ...
 
 ```r
 devtools::check()
@@ -35,12 +41,11 @@ or
 ```r
 rcmdcheck::rcmdcheck()
 ```
-8. Update documentation: If you add or export new functions / classes or add / remove arguments, you should update the documentation 
+9. Update documentation: If you add or export new functions / classes or add / remove arguments, you should update the documentation 
 
 ```r
 devtools::document()
 ```
-
 or **CTRL+SHIFT+D (Win+Linux) or CMD+SHIFT+D** (Mac)
 
 
