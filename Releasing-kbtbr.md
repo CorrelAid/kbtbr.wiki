@@ -2,7 +2,7 @@ Once we have a significant increment on `dev`, we might want to release a new ve
 
 Proceed as follows:
 
-1. increase the package version in DESCRIPTION on `dev` using [semantic versioning](https://semver.org/) (
+1. increase the package version in `DESCRIPTION` on `dev` using [semantic versioning](https://semver.org/) (
 see [here](https://flowcanon.com/software/versioning-strategy/)). This means (most of the time):
 - bug fixes increase the patch version (e.g. 0.1.0 --> 0.1.1)
 - new (backwards-compatible) features increase the minor version (e.g. 0.1.1 --> 0.2.0)
