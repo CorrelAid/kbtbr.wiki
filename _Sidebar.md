@@ -3,7 +3,7 @@
 * [R Package Dev Workflow](https://github.com/CorrelAid/kbtbr/wiki/R-Package-Development-Workflow)
 * [HTTP testing with vcr](https://github.com/CorrelAid/kbtbr/wiki/vcr-testing)
 * [Scrum light](https://github.com/CorrelAid/kbtbr/wiki/workflow_definition)
-
+* [Releasing kbtbr](https://github.com/CorrelAid/kbtbr/wiki/releasing-kbtbr)
 
 **Kobo API**
 
